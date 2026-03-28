@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ECDFCC;
+  --foreground: #1E201E;
+  --highlight: #697565;
+  --alternate: #3C3D37;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-bayon);
+  --font-mono: var(--font-bayon);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #1E201E;
+    --foreground: #ECDFCC;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Draws smooth underline in navigation links */
+.nav-link {
+  position: relative;
+  display: inline-block;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 20px;
+  background-color: var(--highlight);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s ease;
+}
+.nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.nav-link.active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.nav-link:hover {
+  text-decoration: none;
+}
+.background-leaf {
+  background: var(--alternate);
+}
+.hero-image {
+  position: absolute;
+  top: 0;
+  mix-blend-mode: lighten;
+}

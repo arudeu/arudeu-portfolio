@@ -62,3 +62,18 @@ body {
   top: 0;
   mix-blend-mode: lighten;
 }
+.icons {
+  color: var(--foreground);
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+.icons:hover {
+  color: var(--highlight);
+  transform: translateY(-10px);
+  transition: transform 0.3s ease;
+}
+.page-number{
+  transform: rotate(-90deg);
+}
+.ticker-container{
+  background: var(--foreground);
+}

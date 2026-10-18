@@ -1,0 +1,117 @@
+{
+  "name": "Aldous Conde",
+  "role": "CMS Developer / Frontend Developer",
+  "tagline": "I ship Sitecore pages that go live right the first time, and build full-stack JavaScript apps when I want to make something of my own.",
+  "about": [
+    {
+      "text": "I'm a "
+    },
+    {
+      "text": "CMS developer",
+      "accent": true
+    },
+    {
+      "text": " with {years}+ years of "
+    },
+    {
+      "text": "Sitecore",
+      "accent": true
+    },
+    {
+      "text": " behind me. I care about the details nobody notices until they're wrong: clean copy, tidy spacing, promotions that go live on time. I lead a sub-team where quality and compliance come first, and when I want to build something of my own, I reach for React, Next.js and Node.js. Off the clock, you'll find me with a manga volume or on a tennis court."
+    }
+  ],
+  "email": "devaldous@gmail.com",
+  "socials": {
+    "github": "https://github.com/arudeu",
+    "instagram": "https://www.instagram.com/arudeu",
+    "linkedin": "https://www.linkedin.com/in/marcaldousconde"
+  },
+  "stack": [
+    {
+      "name": "HTML5",
+      "logo": "/logo/html5.svg"
+    },
+    {
+      "name": "CSS3",
+      "logo": "/logo/css3.svg"
+    },
+    {
+      "name": "JavaScript",
+      "logo": "/logo/javascript.svg"
+    },
+    {
+      "name": "React",
+      "logo": "/logo/react.svg"
+    },
+    {
+      "name": "Next.js",
+      "logo": "/logo/nextjs.svg"
+    },
+    {
+      "name": "Bootstrap",
+      "logo": "/logo/bootstrap.svg"
+    },
+    {
+      "name": "Tailwind CSS",
+      "logo": "/logo/tailwindcss.svg"
+    },
+    {
+      "name": "Node.js",
+      "logo": "/logo/nodejs.svg"
+    },
+    {
+      "name": "Express.js",
+      "logo": "/logo/expressjs.svg"
+    },
+    {
+      "name": "MongoDB",
+      "logo": "/logo/mongodb.svg"
+    },
+    {
+      "name": "Sitecore CMS",
+      "logo": "/logo/sitecore.svg"
+    }
+  ],
+  "location": "Dasmariñas City, Cavite, PH",
+  "resume": "/Marc_Aldous_Conde_-_Resume.pdf",
+  "experience": [
+    {
+      "role": "CMS Developer",
+      "company": "Entain | BetMGM Creative Team",
+      "place": "Pasay City, Metro Manila",
+      "period": "Sep 2023 — Present",
+      "points": [
+        "Build and maintain BetMGM web pages in Sitecore CMS, from content updates to final publish.",
+        "Validate document copy against formatting guidelines for accuracy, consistency and structure.",
+        "Schedule, deploy and monitor website promotions to marketing timelines, with QA on every promo and fast fixes for display issues.",
+        "Lead a sub-team of CMS developers, reviewing their work for quality, compliance and publishing readiness.",
+        "Report daily progress, issues and resolutions to senior leadership."
+      ]
+    },
+    {
+      "role": "Junior CMS Developer",
+      "company": "Entain | BetMGM Creative Team",
+      "place": "Pasay City, Metro Manila",
+      "period": "Apr 2022 — Sep 2023",
+      "points": [
+        "Built and maintained web pages in Sitecore CMS and applied content updates to formatting and copy standards.",
+        "Scheduled and deployed promotions, ran QA checks across the site and resolved content and display issues.",
+        "Corrected formatting, spacing and structure problems, and helped troubleshoot CMS issues, escalating technical ones."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "title": "BS Information Technology",
+      "school": "Cavite State University, Silang Campus",
+      "period": "Graduated 2022"
+    },
+    {
+      "title": "MERN Stack Bootcamp",
+      "school": "Zuitt Coding Bootcamp. Main Course Package and Certificate of Completion",
+      "period": "Graduated 2024"
+    }
+  ],
+  "careerStart": "2022-04"
+}

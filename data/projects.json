@@ -1,0 +1,50 @@
+[
+  {
+    "id": "club-soda",
+    "title": "Club Soda",
+    "description": "Website for a Hong Kong-based web design company. I built the landing page with Next.js and Tailwind CSS, and it is live today.",
+    "tags": [
+      "Next.js",
+      "Tailwind"
+    ],
+    "liveUrl": "https://www.club-soda.com/",
+    "repoUrl": "https://github.com/matthewpaolosbilo/club-soda-website",
+    "featured": true,
+    "image": "/projects/club-soda.webp"
+  },
+  {
+    "id": "estilo-manila",
+    "title": "Estilo Manila",
+    "description": "E-commerce mockup that showcases Filipino-style street clothing brands. Frontend and backend on the MERN stack, built as a project requirement at Zuitt Coding Bootcamp.",
+    "tags": [
+      "MERN",
+      "Full-stack"
+    ],
+    "year": "2024",
+    "repoUrl": "https://github.com/arudeu/estilo-manila",
+    "image": "/projects/estilo-manila.webp",
+    "liveUrl": "https://estilo-manila.netlify.app/"
+  },
+  {
+    "id": "ifmf",
+    "title": "Interest-Free Mortgage Fund",
+    "description": "Frontend for a community-based initiative that helps members acquire homes without the burden of interest-based loans. Built with React and Bootstrap.",
+    "tags": [
+      "React",
+      "Bootstrap"
+    ],
+    "repoUrl": "https://github.com/maecy25/ifmf"
+  },
+  {
+    "id": "wedding-invitation",
+    "title": "Wedding Invitation",
+    "description": "Landing page I built for a friend who is getting married, using Next.js and Tailwind CSS with Google Forms integrated.",
+    "tags": [
+      "Next.js",
+      "Tailwind"
+    ],
+    "repoUrl": "https://github.com/arudeu/wedding-invitation",
+    "image": "/projects/wedding-invitation.webp",
+    "liveUrl": "https://joaquin-krisna-wedding-invitation.vercel.app/"
+  }
+]

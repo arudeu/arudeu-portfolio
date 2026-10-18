@@ -1,133 +1,84 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
-import Ticker from "framer-motion-ticker";
-import { motion, useInView, useAnimation } from "motion/react";
+import { useRef } from "react";
+import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { siteConfig } from "@/lib/site";
+import Experience from "./Experience";
+import SectionHeading from "./SectionHeading";
 
-const languages = [
-  "HTML5",
-  "CSS3",
-  "JavaScript",
-  "TypeScript",
-  "React",
-  "Next.js",
-  "MongoDB",
-  "Node.js",
-  "Express.js",
-  "Sitecore CMS",
-];
-const languageLogo: Record<string, string> = {
-  HTML5: "/logo/html5.png",
-  CSS3: "/logo/css3.png",
-  JavaScript: "/logo/javascript.png",
-  TypeScript: "/logo/typescript.png",
-  React: "/logo/react.png",
-  "Next.js": "/logo/nextjs.png",
-  MongoDB: "/logo/mongodb.png",
-  "Node.js": "/logo/nodejs.png",
-  "Express.js": "/logo/expressjs.png",
-  "Sitecore CMS": "/logo/sitecore.png",
-};
+type Token = { word: string; accent: boolean };
 
-const about = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true });
-  const controls = useAnimation();
-  const slideControls = useAnimation();
+function Word({
+  token,
+  range,
+  progress,
+}: {
+  token: Token;
+  range: [number, number];
+  progress: MotionValue<number>;
+}) {
+  const opacity = useTransform(progress, range, [0.15, 1]);
+  return (
+    <motion.span
+      style={{ opacity }}
+      className={`mr-[0.25em] inline-block ${token.accent ? "text-accent" : ""}`}
+    >
+      {token.word}
+    </motion.span>
+  );
+}
 
-  useEffect(() => {
-    if (isInView) {
-      controls.start("visible");
-      slideControls.start("visible");
-    } else {
-      controls.start("hidden");
-      slideControls.start("hidden");
-    }
-  }, [isInView, controls]);
+export default function About() {
+  const ref = useRef<HTMLParagraphElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.5"] });
+
+  const tokens: Token[] = siteConfig.about.flatMap((seg) =>
+    seg.text
+      .toUpperCase()
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((word) => ({ word, accent: !!seg.accent })),
+  );
+
+  const stack = siteConfig.stack;
+  const loop = [...stack, ...stack];
 
   return (
-    <div
-      className="h-[100vh] flex items-center w-[90vw] mr-0 ml-auto text-[48px] mb-[14vh]"
-      id="about"
-      data-section="about"
-    >
-      <div className="background-leaf w-[90vw] h-full rounded-bl-[332px] flex">
-        <div className="absolute flex flex-col w-[90vw] right-0">
-          <motion.div
-            ref={ref}
-            className="h-full flex items-center justify-center"
-          >
-            <motion.p
-              variants={{
-                hidden: { opacity: 0, y: 5 },
-                visible: { opacity: 1, y: 0 },
-              }}
-              initial="hidden"
-              animate={controls}
-              transition={{ duration: 0.5, delay: 0.25 }}
-              className="w-[80%] text-[48px] leading-[70px] py-5 text-justify"
-            >
-              AN EXPERIENCED{" "}
-              <span className="text-[#697565]">CMS DEVELOPER</span> WITH
-              EXPERTISE IN BUILDING AND MAINTAINING DYNAMIC WEB PAGES ON
-              SITECORE. ALSO A{" "}
-              <span className="text-[#697565]">FRONTEND DEVELOPER</span> ON THIS
-              SIDE WITH PASSION IN BUILDING AND DESIGNING PAGES USING
-              JAVASCRIPT. A MANGA COLLECTOR AND A TENNIS ENTHUSIAST OUTSIDE THE
-              OFFICE.
-            </motion.p>
-            <motion.div
-              variants={{
-                hidden: { left: 0 },
-                visible: { left: "100%" },
-              }}
-              initial="hidden"
-              animate={slideControls}
-              transition={{ duration: 0.5, ease: "easeIn" }}
-              style={{
-                position: "absolute",
-                top: 4,
-                bottom: 4,
-                left: 0,
-                right: 0,
-                background: "var(--foreground)",
-                zIndex: 1,
-              }}
-            />
-          </motion.div>
-          <div className="left-0 w-[90vw] flex items-center justify-center text-[#1E201E]">
-            <div className="ticker-container overflow-hidden">
-              <Ticker duration={20}>
-                {languages.map((item, index) => (
-                  <div
-                    key={index}
-                    style={{
-                      marginLeft: "50px",
-                      alignItems: "center",
-                      display: "flex",
-                      justifyContent: "center",
-                      fontSize: "48px",
-                    }}
-                  >
-                    <img
-                      src={languageLogo[item]}
-                      alt={`${item} logo`}
-                      style={{
-                        height: "100px",
-                        padding: "20px",
-                        marginRight: "10px",
-                      }}
-                    />
-                    {item}
-                  </div>
-                ))}
-              </Ticker>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-};
+    <section id="about" className="relative px-6 py-32 sm:px-12">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeading index="002" label="About" title="Who I am" />
 
-export default about;
+        <p
+          ref={ref}
+          className="text-[clamp(2.2rem,4.6vw,4rem)] leading-[1.1]"
+        >
+          {tokens.map((token, i) => {
+            const start = i / tokens.length;
+            const end = Math.min(1, start + 1.5 / tokens.length);
+            return <Word key={i} token={token} range={[start, end]} progress={scrollYProgress} />;
+          })}
+        </p>
+
+        <Experience />
+      </div>
+
+      {/* Tech stack marquee */}
+      <div className="glass mt-24 overflow-hidden py-6 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+        <motion.div
+          className="flex w-max gap-6"
+          animate={{ x: ["0%", "-50%"] }}
+          transition={{ duration: 35, ease: "linear", repeat: Infinity }}
+        >
+          {loop.map((item, i) => (
+            <div key={`${item.name}-${i}`} className="flex items-center gap-4 px-6 text-4xl uppercase">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={item.logo} alt="" width={56} height={56} className="h-12 w-12 shrink-0 object-contain" />
+              {item.name}
+              <span className="ml-6 text-accent">/</span>
+            </div>
+          ))}
+        </motion.div>
+      </div>
+    </section>
+  );
+}

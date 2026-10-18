@@ -1,79 +1,100 @@
 @import "tailwindcss";
 
+/* Tungsten Bold: drop the licensed files into /public/fonts (see README.txt there) */
+@font-face {
+  font-family: "Tungsten";
+  src:
+    local("Tungsten Bold"),
+    local("Tungsten-Bold"),
+    url("/fonts/Tungsten-Bold.woff2") format("woff2"),
+    url("/fonts/Tungsten-Bold.woff") format("woff"),
+    url("/fonts/Tungsten-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Palette: https://www.color-hex.com/color-palette/1045638 */
 :root {
-  --background: #ECDFCC;
-  --foreground: #1E201E;
-  --highlight: #697565;
-  --alternate: #3C3D37;
+  --background: #111823;
+  --foreground: #ffffff;
+  --accent: #ff4654;
+  --accent-dark: #ba3a46;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-bayon);
-  --font-mono: var(--font-bayon);
+  --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-dark);
+  --font-sans: "Tungsten", var(--font-bayon), Impact, "Arial Narrow", sans-serif;
+  --font-display: "Tungsten", var(--font-bayon), Impact, "Arial Narrow", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #1E201E;
-    --foreground: #ECDFCC;
-  }
+html {
+  scroll-behavior: smooth;
+  background: var(--background);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  font-synthesis: none;
+  text-transform: uppercase; /* everything on the site is uppercase */
 }
 
-/* Draws smooth underline in navigation links */
-.nav-link {
-  position: relative;
-  display: inline-block;
+::selection {
+  background: var(--accent);
+  color: var(--background);
 }
-.nav-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -2px;
-  width: 100%;
-  height: 20px;
-  background-color: var(--highlight);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.5s ease;
+
+section {
+  scroll-margin-top: 0;
 }
-.nav-link:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
+
+/* Frosted card surface */
+.glass {
+  background: color-mix(in srgb, var(--background) 55%, transparent);
+  border: 1px solid color-mix(in srgb, #ffffff 12%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
-.nav-link.active::after {
-  transform: scaleX(1);
-  transform-origin: left;
+
+/* Navbar: translucent at the top, more solid once the page scrolls */
+.nav-bar {
+  transition:
+    background 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
 }
-.nav-link:hover {
-  text-decoration: none;
+.nav-solid {
+  background: color-mix(in srgb, var(--background) 85%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
 }
-.background-leaf {
-  background: var(--alternate);
+
+/* Outlined display text */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--foreground);
 }
-.hero-image {
-  position: absolute;
-  top: 0;
-  mix-blend-mode: lighten;
+
+.text-outline-accent {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--accent);
 }
-.icons {
-  color: var(--foreground);
-  transition: color 0.3s ease, transform 0.3s ease;
+
+/* keep literal code/URLs readable */
+code,
+pre {
+  text-transform: none;
 }
-.icons:hover {
-  color: var(--highlight);
-  transform: translateY(-10px);
-  transition: transform 0.3s ease;
-}
-.page-number{
-  transform: rotate(-90deg);
-}
-.ticker-container{
-  background: var(--foreground);
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

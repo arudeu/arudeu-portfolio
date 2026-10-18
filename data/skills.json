@@ -1,0 +1,32 @@
+[
+  {
+    "id": "sitecore",
+    "label": "Sitecore",
+    "value": 92,
+    "note": "My daily work: building pages, scheduling promotions and QA."
+  },
+  {
+    "id": "javascript",
+    "label": "JavaScript",
+    "value": 80,
+    "note": "Powers my React, Next.js and Node projects."
+  },
+  {
+    "id": "react-next",
+    "label": "React & Next.js",
+    "value": 78,
+    "note": "IFMF, Club Soda, the Wedding Invitation and this site."
+  },
+  {
+    "id": "node-mongo",
+    "label": "Node & MongoDB",
+    "value": 62,
+    "note": "MERN stack from Zuitt Coding Bootcamp, used in Estilo Manila."
+  },
+  {
+    "id": "html-css",
+    "label": "HTML & CSS",
+    "value": 90,
+    "note": "Responsive pages with Bootstrap and Tailwind CSS."
+  }
+]
